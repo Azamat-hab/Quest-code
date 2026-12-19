@@ -67,7 +67,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "build-${{ github.run_number }}" Quest-code.apk \
+          gh release create "build-${{ github.run_number }}" CodeQuest.apk \
             --title "Qust code #${{ github.run_number }}" \
             --notes "Commit ${{ github.sha }}" \
             --target "${{ github.sha }}"
