@@ -59,8 +59,7 @@ jobs:
 
       - name: Collect APK 
         run: |
-          cp "$PROJ/app/build/outputs/apk/debug/app-debug.apk" "$GITHUB_WORKSPACE/SHIPS-PROXY.apk"
-          cp "$PROJ/app/build/outputs/bundle/release/app-release.aab" "$GITHUB_WORKSPACE/SHIPS-PROXY.aab"
+          cp "$PROJ/app/build/outputs/apk/debug/app-debug.apk" "$GITHUB_WORKSPACE/CodeQuest.apk"
 
       - name: Publish to Releases
         env:
