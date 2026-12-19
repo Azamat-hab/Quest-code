@@ -36,42 +36,8 @@ jobs:
           set +o pipefail
           yes | "$SDKM" --licenses > /dev/null 2>&1 || true
           "$SDKM" "platforms;android-36" "build-tools;36.0.0" "ndk;26.1.10909125"
-
-      - name: Fetch hev-socks5-tunnel
-        run: |
-          git clone --recursive --depth 1 --shallow-submodules \
-            https://github.com/heiher/hev-socks5-tunnel \
-            "$PROJ/app/src/main/jni/hev-socks5-tunnel"
-
-      - name: Sync JNI class with hev-socks5-tunnel
-        run: |
-          JNI_C=$(find "$PROJ/app/src/main/jni/hev-socks5-tunnel" -name hev-jni.c | head -n1 || true)
-          if [ -z "$JNI_C" ]; then echo "::warning::hev-jni.c не найден, используется TProxyService.java из проекта"; exit 0; fi
-          python3 "$PROJ/tools/gen_tproxy_java.py" "$JNI_C" "$PROJ/app/src/main/java/hev/htproxy/TProxyService.java"
-          cat "$PROJ/app/src/main/java/hev/htproxy/TProxyService.java"
-
-      - name: Fetch Xray-core (VLESS)
-        continue-on-error: true
-        run: |
-          mkdir -p "$PROJ/app/src/main/jniLibs/arm64-v8a" /tmp/xraybin
-          curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-android-arm64-v8a.zip
-          unzip -o /tmp/xray.zip xray -d /tmp/xraybin
-          cp /tmp/xraybin/xray "$PROJ/app/src/main/jniLibs/arm64-v8a/libxray.so"
-          chmod +x "$PROJ/app/src/main/jniLibs/arm64-v8a/libxray.so"
-          ls -la "$PROJ/app/src/main/jniLibs/arm64-v8a/"
-
-      - name: Firebase config (из секрета GOOGLE_SERVICES_JSON, если задан)
-        env:
-          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -n "$GSJ" ]; then
-            printf '%s' "$GSJ" > "$PROJ/app/google-services.json"
-            echo "google-services.json записан из секрета"
-          else
-            echo "секрет GOOGLE_SERVICES_JSON не задан"
-          fi
-
       - uses: gradle/actions/setup-gradle@v4
+        
         with:
           gradle-version: '8.13'
 
