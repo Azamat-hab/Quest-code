@@ -41,7 +41,7 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Build APK + AAB
+      - name: Build APK 
         working-directory: ${{ env.PROJ }}
         run: |
           set +e
@@ -57,7 +57,7 @@ jobs:
           echo "===== КОНЕЦ ====="
           exit 1
 
-      - name: Collect APK and AAB
+      - name: Collect APK 
         run: |
           cp "$PROJ/app/build/outputs/apk/debug/app-debug.apk" "$GITHUB_WORKSPACE/SHIPS-PROXY.apk"
           cp "$PROJ/app/build/outputs/bundle/release/app-release.aab" "$GITHUB_WORKSPACE/SHIPS-PROXY.aab"
@@ -67,7 +67,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "build-${{ github.run_number }}" Quest-code.apk Guest-code.aab \
+          gh release create "build-${{ github.run_number }}" Quest-code.apk \
             --title "Qust code #${{ github.run_number }}" \
             --notes "Commit ${{ github.sha }}" \
             --target "${{ github.sha }}"
